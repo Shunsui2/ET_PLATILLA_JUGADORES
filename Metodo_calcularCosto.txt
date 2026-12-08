@@ -1,0 +1,40 @@
+como se hara el metodo CalcularCostoJugador():
+
+1ro: en la clase padre Jugador crearemos los siguientes dos metodos públicos:
+- public double calcularPromedioGeneral(){
+return (getVelocidad() + getPase() + getDefinicion() + getResistencia()) / 4.0;
+}
+
+2do: calcularMultiplicadorEdad(){
+	if (getEdad() <= 21){
+		return 1.10;}
+	else if (getEdad() <= 29){
+		return 1.20;}
+	else if (getEdad() <= 32){
+		return 1.00;}
+	else if (getEdad() <= 39){
+		return 0.80;}
+	else {
+		return 0.60}
+		}
+
+3ro: hacemos el metodo abstracto calcularCostoJugador();
+
+al ser un metodo abstracto, en cada clase calculara el valor de los jugadores según
+sus estadisticas generales + sus exclusivas.
+
+DELANTERO:
+
+public int calcularCostoJugador(){
+	double promedio = llamamos a la función calcularPromedioGeneral()
+	
+	double puntaje = (promedio * 0.60) + (getPosicionamiento() * 0.40);
+	
+	double multiplicador = 0.5 + (puntaje/100);
+
+	double costo = ? (el valor base que tiene cada posicion) * multiplicador * calcularMultiplicadorEdad();
+	
+	return costo;
+}
+
+se haría lo mismo con las demás posiciones, solo que cambiando los valores extra

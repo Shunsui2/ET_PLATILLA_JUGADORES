@@ -1,14 +1,50 @@
 package clases;
 
-public class Defensor extends Jugador {
+public abstract class Defensor extends Jugador {
+    private  int defensa;
 
-    public Defensor(int id, String nombre, int edad, int velocidad, int pase, int definicion, int camiseta, boolean capitan) {
-        super(id, nombre, edad, velocidad, pase, definicion, camiseta, capitan);
+    // Constructor Con Id
+    public Defensor(int id_jugador, String nombre, int edad, int velocidad, int pase, int definicion, int camiseta, boolean es_capitan , int defensa) {
+        super(id_jugador, nombre, edad, velocidad, pase, definicion, definicion, camiseta, es_capitan);
+        this.defensa = defensa;
     }
 
+
+    // Constructor Sin Id
+    public Defensor(String nombre, int edad, int velocidad, int pase, int definicion, int camiseta, boolean es_capitan , int defensa) {
+        super(nombre, edad, velocidad, pase, definicion, definicion, camiseta, es_capitan);
+        this.defensa = defensa;
+    }
+
+
+    // Getter y Setter
+    public  int getDefensa(){
+        return  defensa;
+    }
+
+    public  void setDefensa(int defensa){
+        this.defensa = defensa ;
+    }
+
+    
     @Override
     public String posicion() {
         return "Defensor";
     }
+
+    @Override
+    public int CalcularCostoJugador() {
+        double promedio = CalcularPromedioGeneral();
+
+        double puntaje = (promedio * 0.60) + (getDefensa() * 0.40);
+
+        double multiplicador = 0.5 + (puntaje / 100 );
+
+        double costo = 20000000  * multiplicador * CalcularMultiplicadorEdad();
+
+        return  (int)costo;
+    }
+
+
 
 }
