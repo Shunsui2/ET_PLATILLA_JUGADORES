@@ -1,6 +1,6 @@
 package clases;
 
-public abstract class Portero extends Jugador {
+public class Portero extends Jugador {
     private int reflejos; 
     private  int atajada;
 

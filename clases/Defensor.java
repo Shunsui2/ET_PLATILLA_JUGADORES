@@ -1,6 +1,6 @@
 package clases;
 
-public abstract class Defensor extends Jugador {
+public class Defensor extends Jugador {
     private  int defensa;
 
     // Constructor Con Id
@@ -17,7 +17,10 @@ public abstract class Defensor extends Jugador {
     }
 
 
-    // Getter y Setter
+
+
+
+    // Getter y Setters
     public  int getDefensa(){
         return  defensa;
     }

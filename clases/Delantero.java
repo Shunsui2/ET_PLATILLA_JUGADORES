@@ -1,6 +1,6 @@
 package clases;
 
-public abstract class Delantero extends Jugador {
+public class Delantero extends Jugador {
     private  int posicionamiento;
 
     // Contructor Con Id
