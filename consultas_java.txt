@@ -1,0 +1,67 @@
+consultas generales:
+String sql = "SELECT * FROM JUGADORES"
+String sql = "SELECT * FROM CLUBES"
+String sql = "SELECT * FROM HISTORIAL_FICHAJE"
+
+consultar posicion:
+String sql = "SELECT * FROM JUGADORES WHERE POSICION = ?"
+PreparedStatement ps = conexcion.preparedStatement(sql)
+ps.set.String(1,posicion);
+ResultSet rs = ps.executeQuery();
+
+consultar estados del jugador(si esta disponivle o no):
+String sql = "SELECT * FROM JUGADORES WHERE ESTADO = ?";
+
+PreparedStatement ps = conexion.prepareStatement(sql);
+ps.setString(1, estado);
+
+ResultSet rs = ps.executeQuery();
+
+
+
+consultas de los jugadores pal DAO:
+String sql = "SELECT * FROM JUGADORES WHERE ID_JUGADOR = ?";
+
+String sql = "SELECT * FROM JUGADORES WHERE POSICION = ?";
+
+String sql = "SELECT * FROM JUGADORES WHERE ESTADO = ?";
+
+String sql = "SELECT * FROM JUGADORES WHERE ID_CLUBES = ?";
+
+String sql = "SELECT * FROM JUGADORES WHERE ESTADO IN ('DISPONIBLE','AGENTE LIBRE')";
+
+String sql = "SELECT * FROM JUGADORES WHERE TITULAR = 1 AND ID_CLUBES = ?";
+
+String sql = "SELECT * FROM JUGADORES WHERE TITULAR = 0 AND ID_CLUBES = ?";
+
+String sql = "SELECT * FROM JUGADORES WHERE CAPITAN = 'S' AND ID_CLUBES = ?";
+
+String sql = "SELECT COUNT(*) FROM JUGADORES WHERE ID_CLUBES = ?";
+
+String sql = "SELECT COUNT(*) FROM JUGADORES WHERE TITULAR = 1 AND ID_CLUBES = ?";
+
+String sql = "SELECT COUNT(*) FROM JUGADORES WHERE TITULAR = 0 AND ID_CLUBES = ?";
+
+
+
+consultas de los clubes pal DAO:
+
+String sql = "SELECT * FROM CLUBES";
+
+String sql = "SELECT * FROM CLUBES WHERE ID_CLUBES = ?";
+
+String sql = "SELECT PRESUPUESTO FROM CLUBES WHERE ID_CLUBES = ?";
+
+String sql = "UPDATE CLUBES SET PRESUPUESTO = ? WHERE ID_CLUBES = ?";
+
+
+
+consultas del historial de fichajes pal dao:
+
+String sql = "SELECT * FROM HISTORIAL_FICHAJE";
+
+String sql = "SELECT * FROM HISTORIAL_FICHAJE WHERE OPERACION = ?";
+
+String sql = "SELECT * FROM HISTORIAL_FICHAJE WHERE ID_CLUBES = ?";
+
+String sql = "INSERT INTO HISTORIAL_FICHAJE (ID_JUGADORES, ID_CLUBES, OPERACION, MONTO) VALUES (?, ?, ?, ?)";
