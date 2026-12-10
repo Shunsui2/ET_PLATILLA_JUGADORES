@@ -1,6 +1,6 @@
-package clases;
+package com.plantillajugadores.Modelo;
 
-public class Defensor extends Jugador {
+public class Defensor extends Jugador{
     private  int defensa;
 
     // Constructor Con Id
@@ -49,5 +49,9 @@ public class Defensor extends Jugador {
     }
 
 
+    @Override
+    public String getDetalleJugador() {
+        return "| Defensa : " +  getDefensa();
+    }
 
 }

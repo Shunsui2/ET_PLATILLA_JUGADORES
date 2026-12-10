@@ -1,4 +1,4 @@
-package clases;
+package com.plantillajugadores.Modelo;
 
 public class Portero extends Jugador {
     private int reflejos; 
@@ -54,5 +54,12 @@ public class Portero extends Jugador {
         double costo = 20000000  * multiplicador * CalcularMultiplicadorEdad();
 
         return  (int) costo;
+    }
+
+
+
+    @Override
+    public String getDetalleJugador() {
+        return " | Reflejos : " + getReflejos() + " | Atajada :  " + getAtajada();
     }
 }

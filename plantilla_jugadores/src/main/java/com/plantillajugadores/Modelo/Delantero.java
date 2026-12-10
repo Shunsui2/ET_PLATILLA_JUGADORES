@@ -1,6 +1,6 @@
-package clases;
+package com.plantillajugadores.Modelo;
 
-public class Delantero extends Jugador {
+public class Delantero  extends  Jugador{
     private  int posicionamiento;
 
     // Contructor Con Id
@@ -47,6 +47,11 @@ public class Delantero extends Jugador {
 
     }
 
+    @Override
+    public String getDetalleJugador() {
+        return " | Posicionamiento :  " + getPosicionamiento();
+    }
 
-    
+
+
 }

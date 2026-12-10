@@ -1,6 +1,6 @@
-package clases;
+package com.plantillajugadores.Modelo;
 
-public class Mediocampo extends Jugador {
+public class Mediocampo extends  Jugador{
     private int vision_de_campo ;
 
     
@@ -46,4 +46,8 @@ public class Mediocampo extends Jugador {
     }
 
 
+    @Override
+    public String getDetalleJugador() {
+        return " | Vision De Campo :   " + getVisionDeCampo();
+    }
 }

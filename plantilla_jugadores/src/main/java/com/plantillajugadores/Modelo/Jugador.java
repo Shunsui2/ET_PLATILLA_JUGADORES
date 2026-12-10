@@ -1,8 +1,7 @@
-package clases;
-
+package com.plantillajugadores.Modelo;
 
 public abstract class Jugador {
-
+    
     private int id_jugador;
     private String nombre;
     private int edad;
@@ -120,6 +119,7 @@ public abstract class Jugador {
     // Metodos Abstractos 
     public abstract String posicion();
     public  abstract int CalcularCostoJugador();
+    public  abstract String getDetalleJugador();
 
 
 
@@ -146,6 +146,4 @@ public abstract class Jugador {
         }
     }
 
-
-    
 }
