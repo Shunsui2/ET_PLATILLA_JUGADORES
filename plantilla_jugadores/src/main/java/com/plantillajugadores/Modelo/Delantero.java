@@ -8,7 +8,7 @@ public class Delantero  extends  Jugador{
         super(id_jugador , nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, capitan);
         this.posicionamiento = posicionamiento ;
     }
-
+ 
     // Contructor Sin Id 
     public Delantero( String nombre, int edad, int velocidad, int pase, int definicion, int resistencia, int numero_camiseta, boolean capitan , int posicionamiento) {
         super( nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, capitan);

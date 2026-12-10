@@ -11,7 +11,7 @@ public abstract class Jugador {
     private int resistencia; 
     private int numero_camiseta;
     private boolean es_capitan;
-
+ 
 
     // Constructor con Id
     public Jugador(int id_jugador, String nombre, int edad, int velocidad, int pase, int definicion,int resistencia , int numero_camiseta, boolean es_capitan){

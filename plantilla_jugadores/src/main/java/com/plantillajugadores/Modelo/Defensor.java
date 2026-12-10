@@ -8,7 +8,7 @@ public class Defensor extends Jugador{
         super(id_jugador, nombre, edad, velocidad, pase, definicion, definicion, camiseta, es_capitan);
         this.defensa = defensa;
     }
-
+    
 
     // Constructor Sin Id
     public Defensor(String nombre, int edad, int velocidad, int pase, int definicion, int camiseta, boolean es_capitan , int defensa) {

@@ -9,7 +9,7 @@ public class Mediocampo extends  Jugador{
         super(id_jugador, nombre, edad, velocidad, pase, definicion, definicion, camiseta, es_capitan);
         this.vision_de_campo = vision_de_campo;
     }
-
+ 
     // Constructor Sin Id
     public Mediocampo(String nombre, int edad, int velocidad, int pase, int definicion, int camiseta, boolean es_capitan , int vision_de_campo) {
         super(nombre, edad, velocidad, pase, definicion, definicion, camiseta, es_capitan);

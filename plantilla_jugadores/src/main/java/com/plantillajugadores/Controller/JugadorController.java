@@ -6,7 +6,7 @@ import com.plantillajugadores.DAO.JugadorDAO;
 import com.plantillajugadores.Modelo.Jugador;
 
 public class JugadorController {
-    
+     
     private JugadorDAO dao ;
 
     public JugadorController(){

@@ -15,8 +15,7 @@ import com.plantillajugadores.Modelo.Mediocampo;
 import com.plantillajugadores.Modelo.Portero;
 
 public class JugadorDAO {
-    
-
+     
     public List<Jugador>  obtenerJugadores(){
         List<Jugador> lista_jugadores = new ArrayList<>();
         String sql = "SELECT * FROM jugadores" ;

@@ -10,7 +10,7 @@ public class Portero extends Jugador {
         this.reflejos = reflejos;
         this.atajada = atajada;
     }
-
+ 
 
     // Constructor Sin Id
     public Portero(String nombre, int edad, int velocidad, int pase, int definicion, int camiseta, boolean es_capitan , int reflejos , int atajada) {
