@@ -185,7 +185,7 @@ public class JugadorDAO {
                     Jugador jd = crearJugador(rs);
 
                     if (jd != null) {
-                        lista.add(crearJugador(rs));
+                        lista.add(jd);
                     }
                 }
             }
