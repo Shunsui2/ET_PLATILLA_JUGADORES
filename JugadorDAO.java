@@ -2,6 +2,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Types;
 import java.util.ArrayList;
 
 import clases.Defensor;
@@ -81,6 +82,68 @@ public class JugadorDAO {
                 System.out.println(e.getMessage());
             }
             return lista;
+        }
     }
-}
+
+    public void agregarJugadores(Jugador jugador){
+        String sql = "INSERT INTO JUGADORES "+ "(NOMBRE, EDAD, VELOCIDAD, PASE, DEFINICION, "+ "RESISTENCIA, NUMERO_CAMISETA, CAPITAN, POSICION, " + "POSICIONAMIENTO, VISION_DE_CAMPO, DEFENSA, "+ "REFLEJOS, ATAJADA) "+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        try(Connection conexion = Conexion.Conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql)){
+            
+            cargarDatos(ps, jugador);
+
+            ps.setInt(15, jugador.getid());
+
+            ps.executeUpdate();
+        } catch (SQLException e ) {
+            System.out.println("error al actualizar:" + e.getMessage());
+        }
+    }
+
+    public void eliminarJugador(int id){
+        String sql = "DELETE FROM JUGADORES WHERE ID_JUGADOR = ?";
+
+
+        try (Connection conexion = Conexion.conectar();
+            PreparedStatement ps = conexion.prepareStatement(sql)){
+
+                ps.setInt(1, id);
+
+                ps.executeUpdate();
+            
+        } catch (SQLException e) {
+            System.out.println("Error al eliminar: " + e.getMessage());
+        }
+    }
+
+    public void cargarDatos(PreparedStatement ps, Jugador jugador) throws SQLException{
+        ps.setString(1, jugador.getNombre());
+        ps.setInt(2, jugador.getEdad());
+        ps.setInt(3, jugador.getVelocidad());
+        ps.setInt(4, jugador.getPase());
+        ps.setInt(5, jugador.getDefinicion());
+        ps.setInt(6, jugador.getResistencia());
+        ps.setInt(7, jugador.getNumeroCamiseta());
+        ps.setString(8, jugador.isCapitan() ? "S" : "N");
+        ps.setString(9, jugador.posicion());
+
+        ps.setNull(10, Types.NUMERIC);
+        ps.setNull(11, Types.NUMERIC);
+        ps.setNull(12, Types.NUMERIC);
+        ps.setNull(13, Types.NUMERIC);
+        ps.setNull(14, Types.NUMERIC);
+
+        if(jugador instanceof Delantero d ){
+            ps.setInt(10, d.getPosicionamiento());
+        } else if (jugador instanceof Mediocampo m) {
+            ps.setInt(11, m.getVisionDeCampo());
+        } else if (jugador instanceof Defensor de) {
+            ps.setInt(12, de.getDefensa());
+        } else if (jugador instanceof Portero p) {
+            ps.setInt(13, p.getReflejos());
+            ps.setInt(14, p.getAtajada());
+
+        }
+
+    }
 }
