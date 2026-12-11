@@ -1,7 +1,7 @@
 package com.plantillajugadores.View;
 
 import com.plantillajugadores.Controller.JugadorController;
-import com.plantillajugadores.Modelo.Jugador;
+import com.plantillajugadores.Model.Jugador;
 
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;

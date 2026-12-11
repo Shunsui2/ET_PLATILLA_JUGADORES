@@ -4,11 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.plantillajugadores.DAO.JugadorDAO;
-import com.plantillajugadores.Modelo.Defensor;
-import com.plantillajugadores.Modelo.Delantero;
-import com.plantillajugadores.Modelo.Jugador;
-import com.plantillajugadores.Modelo.Mediocampo;
-import com.plantillajugadores.Modelo.Portero;
+import com.plantillajugadores.Model.Defensor;
+import com.plantillajugadores.Model.Delantero;
+import com.plantillajugadores.Model.Jugador;
+import com.plantillajugadores.Model.Mediocampo;
+import com.plantillajugadores.Model.Portero;
 
 public class JugadorController {
      

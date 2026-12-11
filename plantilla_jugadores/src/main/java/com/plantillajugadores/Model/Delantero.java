@@ -1,4 +1,4 @@
-package com.plantillajugadores.Modelo;
+package com.plantillajugadores.Model;
 
 public class Delantero  extends  Jugador{
     private  int posicionamiento;

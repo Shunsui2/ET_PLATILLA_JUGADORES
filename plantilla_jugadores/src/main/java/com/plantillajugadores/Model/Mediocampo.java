@@ -1,4 +1,4 @@
-package com.plantillajugadores.Modelo;
+package com.plantillajugadores.Model;
 
 public class Mediocampo extends  Jugador{
     private int vision_de_campo ;
