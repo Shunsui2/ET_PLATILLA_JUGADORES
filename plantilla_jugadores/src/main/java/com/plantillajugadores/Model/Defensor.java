@@ -4,15 +4,15 @@ public class Defensor extends Jugador{
     private  int defensa;
 
     // Constructor Con Id
-    public Defensor(int id_jugador, String nombre, int edad, int velocidad, int pase, int definicion, int camiseta, boolean es_capitan , int defensa) {
-        super(id_jugador, nombre, edad, velocidad, pase, definicion, definicion, camiseta, es_capitan);
+    public Defensor(int id_jugador, String nombre, int edad, int velocidad, int pase, int definicion, int resistencia,int camiseta, boolean es_capitan , int defensa, int id_club) {
+        super(id_jugador, nombre, edad, velocidad, pase, definicion, resistencia, camiseta, es_capitan, id_club);
         this.defensa = defensa;
     }
     
 
     // Constructor Sin Id
-    public Defensor(String nombre, int edad, int velocidad, int pase, int definicion, int camiseta, boolean es_capitan , int defensa) {
-        super(nombre, edad, velocidad, pase, definicion, definicion, camiseta, es_capitan);
+    public Defensor(String nombre, int edad, int velocidad, int pase, int definicion, int resistencia,int camiseta, boolean es_capitan , int defensa, int id_club) {
+        super(nombre, edad, velocidad, pase, definicion, resistencia, camiseta, es_capitan, id_club);
         this.defensa = defensa;
     }
 
@@ -31,8 +31,8 @@ public class Defensor extends Jugador{
 
     
     @Override
-    public String posicion() {
-        return "Defensor";
+    public String getPosicion() {
+        return "DEFENSOR";
     }
 
     @Override

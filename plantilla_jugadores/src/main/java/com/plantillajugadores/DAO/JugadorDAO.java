@@ -33,6 +33,7 @@ public class JugadorDAO {
                 }
         } catch (SQLException e) {
             System.out.println("Error al intentar Obtener Los datos :  " + e.getMessage());
+            e.printStackTrace();
         }
 
         return lista_jugadores;
@@ -40,14 +41,14 @@ public class JugadorDAO {
 
   
     public boolean agregarJugador(Jugador jd){
-        String sql = "INSERT  INTO jugadores (posicion , nombre , edad , velocidad , pase , definicion , resistencia , numero_camiseta , es_capitan ," 
-        + "posicionamiento , vision_de_campo , defensa , reflejos , atajada)" 
-        + "VALUES (? , ? , ? , ? , ? , ? , ? , ? , ? , ? , ? , ? ,? , ?)";
+        String sql = "INSERT  INTO jugadores (posicion , nombre , edad , velocidad , pase , definicion , resistencia , numero_camiseta , capitan ," 
+        + "posicionamiento , vision_de_campo , defensa , reflejos , atajada, id_club)" 
+        + "VALUES (? , ? , ? , ? , ? , ? , ? , ? , ? , ? , ? , ? ,? , ?, ?)";
 
         try (Connection conn = ConexionDB.getConexion();
              PreparedStatement ps = conn.prepareStatement(sql)){
             
-                ps.setString(1, jd.posicion());
+                ps.setString(1, jd.getPosicion());
                 ps.setString(2, jd.getNombre());
                 ps.setInt(3, jd.getEdad());
                 ps.setInt(4, jd.getVelocidad());
@@ -56,6 +57,7 @@ public class JugadorDAO {
                 ps.setInt(7, jd.getResistencia());
                 ps.setInt(8, jd.getNumeroCamiseta());
                 ps.setString(9, jd.isCapitan() ? "S" : "N");
+                ps.setInt(15, jd.getClub());
 
                 if (jd instanceof Delantero del) {
                     ps.setInt(10, del.getPosicionamiento());
@@ -95,14 +97,14 @@ public class JugadorDAO {
 
 
     public boolean actualizar(Jugador jd){
-        String sql = "UPDATE jugadores SET posicion = ? , nombre = ? , edad = ? , velocidad = ? , pase = ? , definicion = ? , resistencia = ?  , numero_camiseta = ? , es_capitan = ? ," 
-        + "posicionamiento = ? , vision_de_campo = ? , defensa = ? , reflejos = ? , atajada = ? "
+        String sql = "UPDATE jugadores SET posicion = ? , nombre = ? , edad = ? , velocidad = ? , pase = ? , definicion = ? , resistencia = ?  , numero_camiseta = ? , capitan = ? ," 
+        + "posicionamiento = ? , vision_de_campo = ? , defensa = ? , reflejos = ? , atajada = ?, id_club = ? "
         + "WHERE id_jugador = ?";
 
         try (Connection conn = ConexionDB.getConexion();
              PreparedStatement ps = conn.prepareStatement(sql)){
             
-                ps.setString(1, jd.posicion());
+                ps.setString(1, jd.getPosicion());
                 ps.setString(2, jd.getNombre());
                 ps.setInt(3, jd.getEdad());
                 ps.setInt(4, jd.getVelocidad());
@@ -111,6 +113,7 @@ public class JugadorDAO {
                 ps.setInt(7, jd.getResistencia());
                 ps.setInt(8, jd.getNumeroCamiseta());
                 ps.setString(9, jd.isCapitan() ? "S" : "N");
+                
 
                 if (jd instanceof Delantero del) {
                     ps.setInt(10, del.getPosicionamiento());
@@ -141,7 +144,9 @@ public class JugadorDAO {
                     ps.setInt(14, por.getAtajada());
                 }
 
-                ps.setInt(15, jd.getid());
+     
+                ps.setInt(15, jd.getClub());
+                ps.setInt(16, jd.getid());
                 return  ps.executeUpdate() > 0 ;
             } catch (SQLException e){
                 System.out.println("Error al intentar Actualizar Al Jugador" + e.getMessage());
@@ -209,28 +214,29 @@ public class JugadorDAO {
         int definicion = rs.getInt("definicion");
         int resistencia = rs.getInt("resistencia");
         int numero_camiseta = rs.getInt("numero_camiseta");
-        boolean es_capitan = "S".equalsIgnoreCase(rs.getString("es_capitan"));
+        boolean es_capitan = "S".equalsIgnoreCase(rs.getString("capitan"));
+        int id_club = rs.getInt("id_club");
 
         if ("DELANTERO".equalsIgnoreCase(pocision)) {
             int posicionamiento = rs.getInt("posicionamiento");
             
-            return  new Delantero(id, nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, posicionamiento);
+            return  new Delantero(id, nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, posicionamiento, id_club);
 
         }else if ("MEDIOCAMPO".equalsIgnoreCase(pocision)) {
             int vision_de_campo = rs.getInt("vision_de_campo");
 
-            return new Mediocampo(id, nombre, edad, velocidad, pase, definicion, numero_camiseta, es_capitan, vision_de_campo);
+            return new Mediocampo(id, nombre, edad, velocidad, pase, definicion, resistencia,numero_camiseta, es_capitan, vision_de_campo, id_club);
 
         }else if ("DEFENSOR".equalsIgnoreCase(pocision)) {
             int defensa = rs.getInt("defensa");
 
-            return new Defensor(id, nombre, edad, velocidad, pase, definicion, numero_camiseta, es_capitan, defensa) ;
+            return new Defensor(id, nombre, edad, velocidad, pase, definicion, resistencia,numero_camiseta, es_capitan, defensa, id_club) ;
 
         }else if ("PORTERO".equalsIgnoreCase(pocision)) {
             int reflejos = rs.getInt("reflejos");
             int atajada = rs.getInt("atajada");
 
-            return new Portero(id, nombre, edad, velocidad, pase, definicion, numero_camiseta, es_capitan, reflejos, atajada);     
+            return new Portero(id, nombre, edad, velocidad, pase, definicion, resistencia,numero_camiseta, es_capitan, reflejos, atajada, id_club);     
         }
 
         return  null ;

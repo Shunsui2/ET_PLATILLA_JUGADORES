@@ -5,16 +5,16 @@ public class Portero extends Jugador {
     private  int atajada;
 
     // Constructor Con Id
-    public Portero(int id_jugador, String nombre, int edad, int velocidad, int pase, int definicion, int camiseta, boolean es_capitan , int reflejos , int atajada) {
-        super(id_jugador, nombre, edad, velocidad, pase, definicion, definicion, camiseta, es_capitan);
+    public Portero(int id_jugador, String nombre, int edad, int velocidad, int pase, int definicion, int resistencia,int camiseta, boolean es_capitan , int reflejos , int atajada, int id_club) {
+        super(id_jugador, nombre, edad, velocidad, pase, definicion, resistencia, camiseta, es_capitan, id_club);
         this.reflejos = reflejos;
         this.atajada = atajada;
     }
  
 
     // Constructor Sin Id
-    public Portero(String nombre, int edad, int velocidad, int pase, int definicion, int camiseta, boolean es_capitan , int reflejos , int atajada) {
-        super(nombre, edad, velocidad, pase, definicion, definicion, camiseta, es_capitan);
+    public Portero(String nombre, int edad, int velocidad, int pase, int definicion, int resistencia,int camiseta, boolean es_capitan , int reflejos , int atajada, int id_club) {
+        super(nombre, edad, velocidad, pase, definicion, resistencia, camiseta, es_capitan, id_club);
         this.reflejos = reflejos;
         this.atajada = atajada;
     }
@@ -38,8 +38,8 @@ public class Portero extends Jugador {
     }
 
     @Override
-    public String posicion() {
-        return "Portero";
+    public String getPosicion() {
+        return "PORTERO";
     }
     
 

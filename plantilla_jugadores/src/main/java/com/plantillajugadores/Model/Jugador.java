@@ -11,10 +11,11 @@ public abstract class Jugador {
     private int resistencia; 
     private int numero_camiseta;
     private boolean es_capitan;
+    private int id_club;
  
 
     // Constructor con Id
-    public Jugador(int id_jugador, String nombre, int edad, int velocidad, int pase, int definicion,int resistencia , int numero_camiseta, boolean es_capitan){
+    public Jugador(int id_jugador, String nombre, int edad, int velocidad, int pase, int definicion,int resistencia , int numero_camiseta, boolean es_capitan, int id_club){
         this.id_jugador = id_jugador;
         this.nombre = nombre;
         this.edad = edad;
@@ -24,10 +25,11 @@ public abstract class Jugador {
         this.resistencia = resistencia;
         this.numero_camiseta = numero_camiseta;
         this.es_capitan = es_capitan;
+        this.id_club = id_club;
     }
 
     // Constructor Sin Id
-    public Jugador(String nombre, int edad, int velocidad, int pase, int definicion, int resistencia, int numero_camiseta, boolean es_capitan){
+    public Jugador(String nombre, int edad, int velocidad, int pase, int definicion, int resistencia, int numero_camiseta, boolean es_capitan, int id_club){
         this.nombre = nombre;
         this.edad = edad;
         this.velocidad = velocidad;
@@ -36,6 +38,7 @@ public abstract class Jugador {
         this.resistencia = resistencia;
         this.numero_camiseta = numero_camiseta;
         this.es_capitan = es_capitan;
+        this.id_club = id_club;
     }
 
 
@@ -74,6 +77,10 @@ public abstract class Jugador {
 
     public boolean isCapitan() {
         return es_capitan; 
+    }
+
+    public int getClub() {
+        return id_club;
     }
     
 
@@ -117,7 +124,7 @@ public abstract class Jugador {
 
     
     // Metodos Abstractos 
-    public abstract String posicion();
+    public abstract String getPosicion();
     public  abstract int CalcularCostoJugador();
     public  abstract String getDetalleJugador();
 

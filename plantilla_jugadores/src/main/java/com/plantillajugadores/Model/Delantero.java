@@ -4,14 +4,14 @@ public class Delantero  extends  Jugador{
     private  int posicionamiento;
 
     // Contructor Con Id
-    public Delantero(int id_jugador , String nombre, int edad, int velocidad, int pase, int definicion, int resistencia, int numero_camiseta, boolean capitan , int posicionamiento) {
-        super(id_jugador , nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, capitan);
+    public Delantero(int id_jugador , String nombre, int edad, int velocidad, int pase, int definicion, int resistencia, int numero_camiseta, boolean capitan , int posicionamiento, int id_club) {
+        super(id_jugador , nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, capitan, id_club);
         this.posicionamiento = posicionamiento ;
     }
  
     // Contructor Sin Id 
-    public Delantero( String nombre, int edad, int velocidad, int pase, int definicion, int resistencia, int numero_camiseta, boolean capitan , int posicionamiento) {
-        super( nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, capitan);
+    public Delantero( String nombre, int edad, int velocidad, int pase, int definicion, int resistencia, int numero_camiseta, boolean capitan , int posicionamiento, int  id_club) {
+        super( nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, capitan, id_club);
         this.posicionamiento = posicionamiento ;
     }
 
@@ -28,8 +28,8 @@ public class Delantero  extends  Jugador{
 
 
     @Override
-    public String posicion() {
-        return "Delantero";
+    public String getPosicion() {
+        return "DELANTERO";
     }
 
 

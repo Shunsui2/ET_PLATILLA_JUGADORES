@@ -24,6 +24,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.scene.control.ScrollPane;
 
 
 @SuppressWarnings("unchecked")
@@ -33,6 +34,14 @@ public class JugadorView {
 
     public JugadorView(){
         controller = new JugadorController();
+    }
+
+
+    private int obtenerValor(TextField campo){
+        if (campo.getText() == null || campo.getText().isBlank()){
+            return 0;
+        }
+        return Integer.parseInt(campo.getText());
     }
 
     private TableView<Jugador> tabla_jugadores ;
@@ -56,6 +65,7 @@ public class JugadorView {
 
     private TextField txtReflejos ;
     private TextField txtAtajadas ;
+    private TextField txtClub;
  
 
     private Label lblEstado;
@@ -69,13 +79,15 @@ public class JugadorView {
 
     public  Scene escena(){
         VBox panelEstadistico = crearPanelEstadistico();
+        panelEstadistico.setPrefWidth(350);
         VBox panelTabla = crearPanelTabla() ;
 
         HBox.setHgrow(panelTabla, Priority.ALWAYS);
+        panelTabla.setMaxWidth(Double.MAX_VALUE);
 
         HBox raiz = new HBox(20 , panelEstadistico , panelTabla);
         raiz.setPadding(new Insets(20));
-
+        HBox.setHgrow(raiz, Priority.ALWAYS);
         cargarDatosEnTabla();
 
         return  new Scene(raiz, 1080 , 720 );
@@ -111,6 +123,8 @@ public class JugadorView {
         txtReflejos = new TextField();
         txtAtajadas = new TextField();
 
+        txtClub = new TextField();
+
         // VBOX CAMPOS HIJAS
         campoDelantero = new VBox(6 , new Label("Posicionamiento Del Jugador") , txtPosicionamiento);
         campoMedioCampo = new VBox(6 , new Label("Vision de Campo Del Jugador") , txtVisionDeCampo);
@@ -141,15 +155,18 @@ public class JugadorView {
                                 new Label("Velocidad Del Jugador") , txtVelocidad , 
                                 new Label("Pase Del Jugador") , txtPase ,
                                 new Label("Definicion Del Jugador") , txtDefinicion ,
-                                new Label("Resistencia Del Jugador") , txtResistencia ,
+                                new Label("Resistencia Del Jugador") , txtResistencia , 
                                 new Label("Numero de la Camiseta Del Jugador") , txtNumeroCamiseta,
+                                new Label("Club del Jugador") , txtClub,
                                 chkEsCapitan ,campoDelantero , campoMedioCampo , campoDefensor , campoPortero,
                                 filaBotones , lblEstado);
 
         
-        
-        panelPrincipal.setPrefHeight(300);
-        return  panelPrincipal;
+        ScrollPane scroll = new ScrollPane(panelPrincipal);
+        scroll.setFitToWidth(true);
+        scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scroll.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        return  new VBox(scroll);
 
     }
 
@@ -192,18 +209,18 @@ public class JugadorView {
         colResistencia.setPrefWidth(45);
 
         TableColumn<Jugador , Integer> colNumeroCamiseta = new TableColumn<>("NUMERO CAMISETA");
-        colNumeroCamiseta.setCellValueFactory(new PropertyValueFactory<>("numerocamiseta"));
+        colNumeroCamiseta.setCellValueFactory(new PropertyValueFactory<>("numeroCamiseta"));
         colNumeroCamiseta.setPrefWidth(45);
 
-        TableColumn<Jugador , Boolean> colEsCapitan = new TableColumn<>("ES CAPITAN ?");
-        colEsCapitan.setCellValueFactory(new PropertyValueFactory<>("iscapitan"));
+        TableColumn<Jugador , String> colEsCapitan = new TableColumn<>("CAPITAN");
+        colEsCapitan.setCellValueFactory(c -> new javafx.beans.property.SimpleStringProperty(c.getValue().isCapitan() ? "SI" : "NO"));
         colEsCapitan.setPrefWidth(45);
 
-        TableColumn<Jugador , String> colDetalle = new TableColumn<>("DETALLES JUGADORES");
-        colId.setCellValueFactory(new PropertyValueFactory<>("detallejugador"));
-        colId.setPrefWidth(100);
+        TableColumn<Jugador , String> colClub = new TableColumn<>("ID_CLUB");
+        colClub.setCellValueFactory(new PropertyValueFactory<>("club"));
+        colClub.setPrefWidth(100);
 
-        tabla_jugadores.getColumns().addAll(colId , colPosicion, colNombre , colEdad , colVelocidad , colPase , colDefinicion , colResistencia , colNumeroCamiseta , colEsCapitan , colDetalle );
+        tabla_jugadores.getColumns().addAll(colId , colPosicion, colNombre , colEdad , colVelocidad , colPase , colDefinicion , colResistencia , colNumeroCamiseta , colEsCapitan , colClub );
 
         filtrarPorPosicon = new ComboBox<>();
 
@@ -220,7 +237,7 @@ public class JugadorView {
         tabla_jugadores.getSelectionModel().selectedItemProperty().addListener((obs , anterior , seleccionado) -> {
             if (seleccionado != null) {
                 idSeleccionado = seleccionado.getid();
-                cmdPosicion.setValue(seleccionado.posicion());
+                cmdPosicion.setValue(seleccionado.getPosicion());
                 actualizarVisibilidadPosicion();
 
                 txtNombre.setText(seleccionado.getNombre());
@@ -230,7 +247,8 @@ public class JugadorView {
                 txtDefinicion.setText(String.valueOf(seleccionado.getDefinicion()));
                 txtResistencia.setText(String.valueOf(seleccionado.getResistencia()));
                 txtNumeroCamiseta.setText(String.valueOf(seleccionado.getNumeroCamiseta()));
-                chkEsCapitan.setSelected(false);
+                chkEsCapitan.setSelected(seleccionado.isCapitan());
+                txtClub.setText(String.valueOf(seleccionado.getClub()));
 
                 if (seleccionado instanceof Delantero del) {
                     txtPosicionamiento.setText(String.valueOf(del.getPosicionamiento()));
@@ -259,7 +277,7 @@ public class JugadorView {
                     txtAtajadas.setText(String.valueOf(pt.getAtajada()));
                 }
 
-                lblEstado.setText("EDITANDO UGADOR ID #" + idSeleccionado);
+                lblEstado.setText("EDITANDO JUGADOR ID #" + idSeleccionado);
             }
          });
             
@@ -286,7 +304,7 @@ public class JugadorView {
     private void accionCrear(){
         boolean creado = controller.validarAgregarJugador(txtNombre.getText(),cmdPosicion.getValue(),Integer.parseInt(txtEdad.getText()),
             Integer.parseInt(txtVelocidad.getText()), Integer.parseInt(txtPase.getText()),Integer.parseInt(txtDefinicion.getText()),Integer.parseInt(txtResistencia.getText()),Integer.parseInt(txtNumeroCamiseta.getText()), chkEsCapitan.isSelected(),
-            Integer.parseInt(txtPosicionamiento.getText()), Integer.parseInt(txtVisionDeCampo.getText()),Integer.parseInt(txtDefensa.getText()),Integer.parseInt(txtReflejos.getText()), Integer.parseInt(txtAtajadas.getText()));
+            obtenerValor(txtPosicionamiento), obtenerValor(txtVisionDeCampo), obtenerValor(txtDefensa), obtenerValor(txtReflejos), obtenerValor(txtAtajadas), Integer.parseInt(txtClub.getText()));
 
         if (creado) {
             cargarDatosEnTabla();
@@ -306,7 +324,7 @@ public class JugadorView {
 
         boolean actualizado = controller.validarActualizar(idSeleccionado , txtNombre.getText(),cmdPosicion.getValue(),Integer.parseInt(txtEdad.getText()),
             Integer.parseInt(txtVelocidad.getText()), Integer.parseInt(txtPase.getText()),Integer.parseInt(txtDefinicion.getText()),Integer.parseInt(txtResistencia.getText()),Integer.parseInt(txtNumeroCamiseta.getText()), chkEsCapitan.isSelected(),
-            Integer.parseInt(txtPosicionamiento.getText()), Integer.parseInt(txtVisionDeCampo.getText()),Integer.parseInt(txtDefensa.getText()),Integer.parseInt(txtReflejos.getText()), Integer.parseInt(txtAtajadas.getText()));
+            obtenerValor(txtPosicionamiento), obtenerValor(txtVisionDeCampo),obtenerValor(txtDefensa),obtenerValor(txtReflejos), obtenerValor(txtAtajadas), Integer.parseInt(txtClub.getText()));
 
         if (actualizado) {
             cargarDatosEnTabla();
@@ -382,6 +400,7 @@ public class JugadorView {
         txtDefensa.clear();
         txtReflejos.clear();
         txtAtajadas.clear();
+        txtClub.clear();
         tabla_jugadores.getSelectionModel().clearSelection();
         lblEstado.setText("Formulario Limpio");
     }
