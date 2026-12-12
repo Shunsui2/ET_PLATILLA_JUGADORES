@@ -192,7 +192,7 @@ public class JugadorView {
         colEdad.setCellValueFactory(new PropertyValueFactory<>("edad"));
         colEdad.setPrefWidth(45);
 
-        TableColumn<Jugador , Integer> colVelocidad = new TableColumn<>("VELOCIDAD");
+        TableColumn<Jugador , Integer> colVelocidad = new TableColumn<>("VEL");
         colVelocidad.setCellValueFactory(new PropertyValueFactory<>("velocidad"));
         colVelocidad.setPrefWidth(45);
 
@@ -200,27 +200,32 @@ public class JugadorView {
         colPase.setCellValueFactory(new PropertyValueFactory<>("pase"));
         colPase.setPrefWidth(45);
 
-        TableColumn<Jugador , Integer> colDefinicion = new TableColumn<>("DEFINICION");
+        TableColumn<Jugador , Integer> colDefinicion = new TableColumn<>("DEF");
         colDefinicion.setCellValueFactory(new PropertyValueFactory<>("definicion"));
         colDefinicion.setPrefWidth(45);
 
-        TableColumn<Jugador , Integer> colResistencia = new TableColumn<>("RESISTENCIA");
+        TableColumn<Jugador , Integer> colResistencia = new TableColumn<>("RES");
         colResistencia.setCellValueFactory(new PropertyValueFactory<>("resistencia"));
         colResistencia.setPrefWidth(45);
 
-        TableColumn<Jugador , Integer> colNumeroCamiseta = new TableColumn<>("NUMERO CAMISETA");
+        TableColumn<Jugador , Integer> colNumeroCamiseta = new TableColumn<>("CAMISETA");
         colNumeroCamiseta.setCellValueFactory(new PropertyValueFactory<>("numeroCamiseta"));
-        colNumeroCamiseta.setPrefWidth(45);
+        colNumeroCamiseta.setPrefWidth(70);
 
         TableColumn<Jugador , String> colEsCapitan = new TableColumn<>("CAPITAN");
         colEsCapitan.setCellValueFactory(c -> new javafx.beans.property.SimpleStringProperty(c.getValue().isCapitan() ? "SI" : "NO"));
-        colEsCapitan.setPrefWidth(45);
+        colEsCapitan.setPrefWidth(60);
 
         TableColumn<Jugador , String> colClub = new TableColumn<>("ID_CLUB");
         colClub.setCellValueFactory(new PropertyValueFactory<>("club"));
-        colClub.setPrefWidth(100);
+        colClub.setPrefWidth(60);
 
-        tabla_jugadores.getColumns().addAll(colId , colPosicion, colNombre , colEdad , colVelocidad , colPase , colDefinicion , colResistencia , colNumeroCamiseta , colEsCapitan , colClub );
+        TableColumn<Jugador, Integer> colPrecio = new TableColumn<>("PRECIO");
+        colPrecio.setCellValueFactory(new PropertyValueFactory<>("precio"));
+        colPrecio.setPrefWidth(60);
+
+
+        tabla_jugadores.getColumns().addAll(colId , colPosicion, colNombre , colEdad , colVelocidad , colPase , colDefinicion , colResistencia , colNumeroCamiseta , colEsCapitan , colClub, colPrecio );
 
         filtrarPorPosicon = new ComboBox<>();
 

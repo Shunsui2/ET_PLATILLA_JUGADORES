@@ -85,6 +85,7 @@ public abstract class Jugador {
     
 
 
+
     // Setter
     public void setId(int id_jugador){
         this.id_jugador = id_jugador;
@@ -128,7 +129,9 @@ public abstract class Jugador {
     public  abstract int CalcularCostoJugador();
     public  abstract String getDetalleJugador();
 
-
+    public int getPrecio(){
+        return CalcularCostoJugador();
+    }
 
     // Metodos Generales Que nos Ayudaran A calcular CalcularCostoJugador()
     public double CalcularPromedioGeneral(){

@@ -59,6 +59,7 @@ public class JugadorDAO {
                 ps.setString(9, jd.isCapitan() ? "S" : "N");
                 ps.setInt(15, jd.getClub());
 
+
                 if (jd instanceof Delantero del) {
                     ps.setInt(10, del.getPosicionamiento());
                     ps.setNull(11, Types.INTEGER);
@@ -98,8 +99,8 @@ public class JugadorDAO {
 
     public boolean actualizar(Jugador jd){
         String sql = "UPDATE jugadores SET posicion = ? , nombre = ? , edad = ? , velocidad = ? , pase = ? , definicion = ? , resistencia = ?  , numero_camiseta = ? , capitan = ? ," 
-        + "posicionamiento = ? , vision_de_campo = ? , defensa = ? , reflejos = ? , atajada = ?, id_club = ? "
-        + "WHERE id_jugador = ?";
+        + "posicionamiento = ? , vision_de_campo = ? , defensa = ? , reflejos = ? , atajada = ?, id_club = ?"
+        + "WHERE id_jugador = ? ";
 
         try (Connection conn = ConexionDB.getConexion();
              PreparedStatement ps = conn.prepareStatement(sql)){
@@ -113,6 +114,7 @@ public class JugadorDAO {
                 ps.setInt(7, jd.getResistencia());
                 ps.setInt(8, jd.getNumeroCamiseta());
                 ps.setString(9, jd.isCapitan() ? "S" : "N");
+
                 
 
                 if (jd instanceof Delantero del) {
@@ -147,6 +149,8 @@ public class JugadorDAO {
      
                 ps.setInt(15, jd.getClub());
                 ps.setInt(16, jd.getid());
+
+                
                 return  ps.executeUpdate() > 0 ;
             } catch (SQLException e){
                 System.out.println("Error al intentar Actualizar Al Jugador" + e.getMessage());
