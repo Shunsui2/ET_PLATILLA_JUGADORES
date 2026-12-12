@@ -1,4 +1,4 @@
-package com.plantillajugadores.View;
+package com.plantillajugadores;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -9,7 +9,6 @@ import javafx.stage.Stage;
 public class ClubMaster extends Application {
     @Override
     public void start(Stage escena) throws Exception {
-        // TODO Auto-generated method stub
 
         System.out.println("funcionando correctamente!");
         Label keke = new Label();
