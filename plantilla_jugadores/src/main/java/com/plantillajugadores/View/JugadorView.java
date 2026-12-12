@@ -7,6 +7,7 @@ import com.plantillajugadores.Model.Jugador;
 import com.plantillajugadores.Model.Mediocampo;
 import com.plantillajugadores.Model.Portero;
 
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
@@ -18,10 +19,12 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+
 
 @SuppressWarnings("unchecked")
 public class JugadorView {
