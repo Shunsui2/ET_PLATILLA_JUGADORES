@@ -128,3 +128,10 @@
     -fx-font-size: 10px;
 }
 
+.table-view .filler {
+    -fx-background-color: #101923;
+    -fx-border-color: #29404E;
+}
+
+
+
