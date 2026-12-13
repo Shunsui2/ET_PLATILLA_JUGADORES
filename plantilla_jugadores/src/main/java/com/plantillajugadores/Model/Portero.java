@@ -51,7 +51,7 @@ public class Portero extends Jugador {
 
         double multiplicador = 0.5 + (puntaje / 100 );
 
-        double costo = 20000000  * multiplicador * CalcularMultiplicadorEdad();
+        double costo = 18000000  * multiplicador * CalcularMultiplicadorEdad();
 
         return  (int) costo;
     }

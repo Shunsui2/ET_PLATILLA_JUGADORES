@@ -47,11 +47,11 @@ public class Mediocampo extends  Jugador{
     public int CalcularCostoJugador() {
         double promedio = CalcularPromedioGeneral();
 
-        double puntaje = (promedio * 0.60) + (getVisionDeCampo() * 0.40);
+        double puntaje = (promedio * 0.60) + ((getVisionDeCampo() + getControlDeBalon()) * 0.40);
 
         double multiplicador = 0.5 + (puntaje / 100 );
 
-        double costo = 20000000  * multiplicador * CalcularMultiplicadorEdad();
+        double costo = 25000000  * multiplicador * CalcularMultiplicadorEdad();
         
         return (int) costo;
     }

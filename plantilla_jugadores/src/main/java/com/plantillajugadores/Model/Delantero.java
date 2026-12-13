@@ -47,11 +47,11 @@ public class Delantero  extends  Jugador{
     public int CalcularCostoJugador() {
         double promedio = CalcularPromedioGeneral();
 
-        double puntaje = (promedio * 0.60) + (getPosicionamiento() * 0.40);
+        double puntaje = (promedio * 0.60) + ((getPosicionamiento() + getPotenciaDeTiro()) * 0.40);
 
         double multiplicador = 0.5 + (puntaje / 100 );
 
-        double costo = 20000000  * multiplicador * CalcularMultiplicadorEdad();
+        double costo = 30000000  * multiplicador * CalcularMultiplicadorEdad();
 
         return (int)costo ;
 

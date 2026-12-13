@@ -1,7 +1,6 @@
 package com.plantillajugadores;
 
 import com.plantillajugadores.View.JugadorView;
-
 import javafx.application.Application;
 import javafx.stage.Stage;
 
@@ -16,13 +15,6 @@ public class ClubMaster extends Application {
         escena.setScene(vista.escena());
         escena.show();
     }
-
-
-
-
-
-
-
 
     public static void main(String[] args) {
         launch(args);

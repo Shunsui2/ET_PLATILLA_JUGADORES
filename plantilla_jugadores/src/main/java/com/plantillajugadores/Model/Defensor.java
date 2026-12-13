@@ -53,7 +53,7 @@ public class Defensor extends Jugador{
     public int CalcularCostoJugador() {
         double promedio = CalcularPromedioGeneral();
 
-        double puntaje = (promedio * 0.60) + (getDefensa() * 0.40);
+        double puntaje = (promedio * 0.60) + ((getDefensa() + getMarcaje()) * 0.40);
 
         double multiplicador = 0.5 + (puntaje / 100 );
 
