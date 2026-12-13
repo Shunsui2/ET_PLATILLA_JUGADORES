@@ -43,7 +43,7 @@ public abstract class Jugador {
 
 
     // Getters
-    public int getid() {
+    public int getId() {
         return id_jugador;
     }
 
@@ -121,6 +121,10 @@ public abstract class Jugador {
 
     public void setCapitan(boolean es_capitan){
         this.es_capitan = es_capitan;
+    }
+
+    public void  setClub(int id_club){
+        this.id_club = id_club;
     }
 
     

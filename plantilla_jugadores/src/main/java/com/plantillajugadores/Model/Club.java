@@ -6,6 +6,19 @@ public class Club {
     private int presupuesto;
 
 
+    public Club(int id , String nombre , int presupuesto){
+        this.id = id;
+        this.nombre = nombre;
+        this.presupuesto = presupuesto;
+    }
+
+    public Club(String nombre , int presupuesto){
+        this.nombre = nombre;
+        this.presupuesto = presupuesto;
+    }
+
+
+    
     public int getId() {
         return id;
     }
@@ -18,4 +31,19 @@ public class Club {
         return presupuesto;
     }
     
+
+
+    public void setId(int id){
+        this.id = id;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public void setPresupuesto(int presupuesto){
+        this.presupuesto = presupuesto;
+    }
+
+
 }

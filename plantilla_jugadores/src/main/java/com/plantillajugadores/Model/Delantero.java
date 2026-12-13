@@ -2,17 +2,20 @@ package com.plantillajugadores.Model;
 
 public class Delantero  extends  Jugador{
     private  int posicionamiento;
+    private  int potenciaDeTiro;
 
     // Contructor Con Id
-    public Delantero(int id_jugador , String nombre, int edad, int velocidad, int pase, int definicion, int resistencia, int numero_camiseta, boolean capitan , int posicionamiento, int id_club) {
+    public Delantero(int id_jugador , String nombre, int edad, int velocidad, int pase, int definicion, int resistencia, int numero_camiseta, boolean capitan ,  int id_club , int posicionamiento, int potenciaDeTiro){
         super(id_jugador , nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, capitan, id_club);
         this.posicionamiento = posicionamiento ;
+        this.potenciaDeTiro = potenciaDeTiro;
     }
  
     // Contructor Sin Id 
-    public Delantero( String nombre, int edad, int velocidad, int pase, int definicion, int resistencia, int numero_camiseta, boolean capitan , int posicionamiento, int  id_club) {
+    public Delantero( String nombre, int edad, int velocidad, int pase, int definicion, int resistencia, int numero_camiseta, boolean capitan ,  int  id_club, int posicionamiento , int potenciaDeTiro) {
         super( nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, capitan, id_club);
         this.posicionamiento = posicionamiento ;
+        this.potenciaDeTiro = potenciaDeTiro;
     }
 
     // Getter y Setter
@@ -25,6 +28,13 @@ public class Delantero  extends  Jugador{
         this.posicionamiento = posicionamiento;
     }
 
+    public int getPotenciaDeTiro(){
+        return potenciaDeTiro;
+    }
+
+    public void setPotenciaDeTiro(int potenciaDeTiro){
+        this.potenciaDeTiro = potenciaDeTiro;
+    }
 
 
     @Override
@@ -49,7 +59,7 @@ public class Delantero  extends  Jugador{
 
     @Override
     public String getDetalleJugador() {
-        return " | Posicionamiento :  " + getPosicionamiento();
+        return " | Posicionamiento :  " + getPosicionamiento() + "| Potencia De Tiro : " + getPotenciaDeTiro();
     }
 
 
