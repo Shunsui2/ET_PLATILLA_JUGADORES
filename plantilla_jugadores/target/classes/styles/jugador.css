@@ -1,0 +1,130 @@
+.root {
+    -fx-background-color: #080D12;
+    -fx-font-family: "Segoe UI";
+
+}
+
+.label {
+    -fx-text-fill: "E8BEEF3";
+}
+
+.panel {
+    -fx-background-color: #16232F;
+    -fx-border-color: #29404e;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 15px;
+}
+
+.text-field {
+    -fx-background-color: #101923;
+    -fx-text-fill: #E8EEF3;
+    -fx-prompt-text-fill: #81909F;
+    -fx-border-color: #29404E;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: #101923;
+    -fx-text-fill: #E8EEF3;
+}
+
+.button {
+    -fx-background-color: #203B38;
+    -fx-text-fill: #4DD9AA;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+}
+
+.button:hover {
+    -fx-background-color: #2C5149;
+}
+
+.table-view {
+    -fx-background-color: #16232F;
+    -fx-border-color: #29404E;
+    -fx-border-radius: 6px;
+}
+
+.table-view .column-header {
+    -fx-background-color: #101923;
+    -fx-border-color: #29404E;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #4DD9AA;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: #16232F;
+    -fx-border-color: transparent transparent #29404E transparent;
+}
+
+.table-row-cell .text {
+    -fx-fill: #E8EEF3
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #192936;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #245044;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #A7B5C4;
+}
+
+.titulo-panel {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4DD9AA;
+}
+
+.contenido-panel {
+    -fx-background-color: #16232F;
+    -fx-spacing: 10px;
+    -fx-text-fill: #4DD9AA;
+}
+
+.scroll-formulario {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-formulario > viewport {
+    -fx-background-color: #16232F;
+}
+
+.scroll-formulario .label {
+    -fx-text-fill: #E8EEF3;
+    -fx-font-size: 12px;
+}
+
+
+
+
+.boton-1 {
+    -fx-background-color: #4DD9AA;
+    -fx-text-fill: #080D12;
+    -fx-font-weight: bold;
+    -fx-font-size: 10px;
+}
+
+.boton-2 {
+    -fx-background-color: #203B38;
+    -fx-text-fill: #4DD9AA;
+    -fx-font-size: 10px;
+}
+
+.boton-3 {
+    -fx-background-color: #482B32;
+    -fx-text-fill: #FF8290;
+    -fx-font-size: 10px;
+}
+

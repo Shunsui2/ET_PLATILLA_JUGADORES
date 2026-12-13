@@ -41,10 +41,8 @@ public class JugadorDAO {
 
   
     public boolean agregarJugador(Jugador jd){
-        String sql = "INSERT  INTO jugadores (posicion , nombre , edad , velocidad , pase , definicion , resistencia , numero_camiseta , capitan , id_club" 
-        + "posicionamiento = ? , potencia_tiro = ? ,  vision_de_campo = ? , control_balon = ? , defensa = ? , marcaje = ?, reflejos = ? , atajada = ? )" 
-        + "VALUES (? , ? , ? , ? , ? , ? , ? , ? , ? , ? , ? , ? ,? , ?, ? , ? , ? , ?)";
-
+        String sql = "INSERT INTO jugadores (posicion , nombre , edad , velocidad , pase , definicion , resistencia , numero_camiseta , capitan , id_club, " + "posicionamiento, potencia_tiro, vision_de_campo, control_balon, defensa, marcaje, reflejos, atajada) "
+        + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";  
         try (Connection conn = ConexionDB.getConexion();
              PreparedStatement ps = conn.prepareStatement(sql)){
             
@@ -110,9 +108,8 @@ public class JugadorDAO {
 
 
     public boolean actualizar(Jugador jd){
-        String sql = "UPDATE jugadores SET posicion = ? , nombre = ? , edad = ? , velocidad = ? , pase = ? , definicion = ? , resistencia = ?  , numero_camiseta = ? , capitan = ? , id_club = ?" 
-        + "posicionamiento = ? , potencia_tiro = ? ,  vision_de_campo = ? , control_balon = ? , defensa = ? , marcaje = ?, reflejos = ? , atajada = ?"
-        + "WHERE id_jugador = ? ";
+        String sql = "UPDATE jugadores SET posicion = ? , nombre = ? , edad = ? , velocidad = ? , pase = ? , definicion = ? , resistencia = ?  , numero_camiseta = ? , capitan = ? , id_club = ?," 
+        + "posicionamiento = ?, potencia_tiro = ? ,  vision_de_campo = ? , control_balon = ? , defensa = ? , marcaje = ?, reflejos = ? , atajada = ?" + "WHERE id_jugador = ? ";
 
         try (Connection conn = ConexionDB.getConexion();
              PreparedStatement ps = conn.prepareStatement(sql)){
@@ -247,13 +244,13 @@ public class JugadorDAO {
 
         if ("DELANTERO".equalsIgnoreCase(pocision)) {
             int posicionamiento = rs.getInt("posicionamiento");
-            int potencia_tiro = rs.getInt("potenciadetiro");
+            int potencia_tiro = rs.getInt("potencia_tiro");
             
-            return  new Defensor(id, nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, posicionamiento, potencia_tiro);
+            return  new Delantero(id, nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, posicionamiento, potencia_tiro);
 
         }else if ("MEDIOCAMPO".equalsIgnoreCase(pocision)) {
             int vision_de_campo = rs.getInt("vision_de_campo");
-            int control_balon = rs.getInt("controldebalon");
+            int control_balon = rs.getInt("control_balon");
 
             return new Mediocampo(id, nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, vision_de_campo, control_balon);
 

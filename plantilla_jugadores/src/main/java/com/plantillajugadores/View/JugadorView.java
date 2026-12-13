@@ -84,23 +84,28 @@ public class JugadorView {
     public  Scene escena(){
         VBox panelEstadistico = crearPanelEstadistico();
         panelEstadistico.setPrefWidth(350);
+        panelEstadistico.getStyleClass().add("panel");
         VBox panelTabla = crearPanelTabla() ;
 
         HBox.setHgrow(panelTabla, Priority.ALWAYS);
         panelTabla.setMaxWidth(Double.MAX_VALUE);
+        panelTabla.getStyleClass().add("panel");
 
         HBox raiz = new HBox(20 , panelEstadistico , panelTabla);
         raiz.setPadding(new Insets(20));
         HBox.setHgrow(raiz, Priority.ALWAYS);
         cargarDatosEnTabla();
 
-        return  new Scene(raiz, 1080 , 720 );
+        Scene escena = new Scene(raiz, 1080, 720);
+        escena.getStylesheets().add(getClass().getResource("/styles/jugador.css").toExternalForm());
+
+        return escena;
 
     }
 
     private VBox crearPanelEstadistico(){
         Label lblTitulo = new Label("Registro de Jugadores :  ");
-        
+        lblTitulo.getStyleClass().add("titulo-panel");
         // CAMPOS GENERALES
         cmdPosicion = new ComboBox<>();
         cmdPosicion.getItems().addAll("DELANTERO" , "MEDIOCAMPO" , "DEFENSOR" , "PORTERO");
@@ -142,9 +147,13 @@ public class JugadorView {
 
 
         Button btnCrear = new Button("CREAR");
+        btnCrear.getStyleClass().add("boton-1");
         Button btnActualizar = new Button("ACTUALIZAR");
+        btnActualizar.getStyleClass().add("boton-2");
         Button btnEliminar = new Button("ELIMINAR");
+        btnEliminar.getStyleClass().add("boton-3");
         Button btnLimpiar = new Button("LIMPIAR");
+        btnLimpiar.getStyleClass().add("boton-2");
 
         btnCrear.setOnAction(e -> accionCrear());
         btnActualizar.setOnAction(e -> accionActualizar());
@@ -168,8 +177,10 @@ public class JugadorView {
                                 chkEsCapitan ,campoDelantero , campoMedioCampo , campoDefensor , campoPortero,
                                 filaBotones , lblEstado);
 
-        
+        panelPrincipal.getStyleClass().add("contenido-panel");
+        panelPrincipal.setPadding(new Insets(10));
         ScrollPane scroll = new ScrollPane(panelPrincipal);
+        scroll.getStyleClass().add("scroll-formulario");
         scroll.setFitToWidth(true);
         scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         scroll.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
@@ -232,8 +243,8 @@ public class JugadorView {
         colPrecio.setPrefWidth(60);
 
         TableColumn<Jugador , String> colDetalle = new TableColumn<>("DETALLES");
-        colClub.setCellValueFactory(new PropertyValueFactory<>("detallejugador"));
-        colClub.setPrefWidth(60);
+        colDetalle.setCellValueFactory(new PropertyValueFactory<>("detallejugador"));
+        colDetalle.setPrefWidth(60);
 
         tabla_jugadores.getColumns().addAll(colId , colPosicion, colNombre , colEdad , colVelocidad , colPase , colDefinicion , colResistencia , colNumeroCamiseta , colEsCapitan , colClub, colPrecio , colDetalle);
 
