@@ -18,9 +18,9 @@ public class JugadorController {
         dao = new JugadorDAO();
     }
 
-    public boolean validarAgregarJugador(String nombre , String posicion , int edad , int velocidad , int pase , int definicion , int resistencia , int  numero_camiseta , boolean es_capitan ,int id_club ,  int posicionamiento , int potenciaDeTiro, int vision_de_campo , int controlDeBalon ,int defensa , int marcaje , int reflejos , int  atajada){
+    public boolean validarAgregarJugador(String nombre , String posicion , int edad , int velocidad , int pase , int definicion , int resistencia , int  numero_camiseta , boolean es_capitan ,int id_club ,String estado ,  int posicionamiento , int potenciaDeTiro, int vision_de_campo , int controlDeBalon ,int defensa , int marcaje , int reflejos , int  atajada){
         if (nombre == null || nombre.isBlank() || posicion == null || posicion.isBlank() || edad < 18 || edad > 45 || velocidad < 1 || velocidad > 99 || pase < 1 || pase > 99 || definicion < 1 || definicion > 99 ||
-            resistencia < 1 || resistencia > 99 || numero_camiseta < 1 || numero_camiseta > 99 || id_club < 1 ) {
+            resistencia < 1 || resistencia > 99 || numero_camiseta < 1 || numero_camiseta > 99 || id_club < 1 || estado == null || estado.isBlank()) {
             return  false;
         }
         Jugador jd = null;
@@ -30,26 +30,26 @@ public class JugadorController {
                     return  false;
                 }
 
-                jd = new Delantero(nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, posicionamiento, potenciaDeTiro);
+                jd = new Delantero(nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, estado, posicionamiento, potenciaDeTiro);
             
             }else if ("MEDIOCAMPO".equalsIgnoreCase(posicion)) {
                 if (vision_de_campo < 1 || vision_de_campo > 99 || controlDeBalon < 1 || controlDeBalon > 99) {
                     return  false;
                 }
-                jd = new Mediocampo(nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, vision_de_campo, controlDeBalon);
+                jd = new Mediocampo(nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, estado, vision_de_campo, controlDeBalon);
 
             }else if ("DEFENSOR".equalsIgnoreCase(posicion)) {
                 if (defensa < 1 || defensa > 99 || marcaje < 1 || marcaje > 99) {
                     return  false;
                 }
 
-                jd = new Defensor(nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, defensa, marcaje);
+                jd = new Defensor(nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, estado, defensa, marcaje);
 
             }else if ("PORTERO".equalsIgnoreCase(posicion)) {
                 if (reflejos < 1 || reflejos > 99 || atajada < 1 || atajada > 99) {
                     return  false;
                 }
-                jd = new Portero(nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, reflejos, atajada);
+                jd = new Portero(nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, estado, reflejos, atajada);
 
             }
 
@@ -67,9 +67,9 @@ public class JugadorController {
 
 
 
-    public  boolean validarActualizar(int id_jugador , String nombre , String posicion , int edad , int velocidad , int pase , int definicion , int resistencia , int  numero_camiseta , boolean es_capitan , int id_club ,  int posicionamiento , int potenciaDeTiro, int vision_de_campo , int controlDeBalon ,int defensa , int marcaje , int reflejos , int  atajada){
+    public  boolean validarActualizar(int id_jugador , String nombre , String posicion , int edad , int velocidad , int pase , int definicion , int resistencia , int  numero_camiseta , boolean es_capitan , int id_club ,String estado , int posicionamiento , int potenciaDeTiro, int vision_de_campo , int controlDeBalon ,int defensa , int marcaje , int reflejos , int  atajada){
         if (id_jugador < 1 || nombre == null || nombre.isBlank() || posicion == null || posicion.isBlank() || edad < 18 || edad > 45 || velocidad < 1 || velocidad > 99 || pase < 1 || pase > 99 || definicion < 1 || definicion > 99 ||
-            resistencia < 1 || resistencia > 99 || numero_camiseta < 1 || numero_camiseta > 99 || id_club < 1) {
+            resistencia < 1 || resistencia > 99 || numero_camiseta < 1 || numero_camiseta > 99 || id_club < 1 || estado == null || estado.isBlank()) {
             return  false;
         }
         
@@ -81,26 +81,26 @@ public class JugadorController {
                     return  false;
                 }
 
-                jd = new Delantero(id_jugador, nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, posicionamiento, potenciaDeTiro);
+                jd = new Delantero(id_jugador, nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, estado, posicionamiento, potenciaDeTiro);
             
             }else if ("MEDIOCAMPO".equalsIgnoreCase(posicion)) {
                 if (vision_de_campo < 1 || vision_de_campo > 99 || controlDeBalon < 1 || controlDeBalon > 99) {
                     return  false;
                 }
-                jd = new Mediocampo(id_jugador, nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, vision_de_campo, controlDeBalon);
+                jd = new Mediocampo(id_jugador, nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, estado, vision_de_campo, controlDeBalon);
 
             }else if ("DEFENSOR".equalsIgnoreCase(posicion)) {
                 if (defensa < 1 || defensa > 99 || marcaje < 1 || marcaje > 99) {
                     return  false;
                 }
 
-                jd = new Defensor(id_jugador, nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, defensa, marcaje);
+                jd = new Defensor(id_jugador, nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, estado, defensa, marcaje);
 
             }else if ("PORTERO".equalsIgnoreCase(posicion)) {
                 if (reflejos < 1 || reflejos > 99 || atajada < 1 || atajada > 99) {
                     return  false;
                 }
-                jd = new Portero(id_jugador, nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, reflejos, atajada);
+                jd = new Portero(id_jugador, nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, estado, reflejos, atajada);
 
             }
 

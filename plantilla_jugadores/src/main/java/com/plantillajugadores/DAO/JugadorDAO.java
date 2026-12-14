@@ -41,8 +41,8 @@ public class JugadorDAO {
 
   
     public boolean agregarJugador(Jugador jd){
-        String sql = "INSERT INTO jugadores (posicion , nombre , edad , velocidad , pase , definicion , resistencia , numero_camiseta , capitan , id_club, " + "posicionamiento, potencia_tiro, vision_de_campo, control_balon, defensa, marcaje, reflejos, atajada) "
-        + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";  
+        String sql = "INSERT INTO jugadores (posicion , nombre , edad , velocidad , pase , definicion , resistencia , numero_camiseta , capitan , id_club, estado, " + "posicionamiento, potencia_tiro, vision_de_campo, control_balon, defensa, marcaje, reflejos, atajada) "
+        + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? , ?)";  
         try (Connection conn = ConexionDB.getConexion();
              PreparedStatement ps = conn.prepareStatement(sql)){
             
@@ -56,47 +56,49 @@ public class JugadorDAO {
                 ps.setInt(8, jd.getNumeroCamiseta());
                 ps.setString(9, jd.isCapitan() ? "S" : "N");
                 ps.setInt(10, jd.getClub());
+                ps.setString(11, jd.getEstado());
 
 
                 if (jd instanceof Delantero del) {
-                    ps.setInt(11, del.getPosicionamiento());
-                    ps.setInt(12, del.getPotenciaDeTiro());
-                    ps.setNull(13, Types.INTEGER);
+                    ps.setInt(12, del.getPosicionamiento());
+                    ps.setInt(13, del.getPotenciaDeTiro());
                     ps.setNull(14, Types.INTEGER);
                     ps.setNull(15, Types.INTEGER);
                     ps.setNull(16, Types.INTEGER);
                     ps.setNull(17, Types.INTEGER);
                     ps.setNull(18, Types.INTEGER);
+                    ps.setNull(19, Types.INTEGER);
                 
                 }else if (jd instanceof Mediocampo md) {
-                    ps.setNull(11, Types.INTEGER);
-                    ps.setNull(12,Types.INTEGER);
-                    ps.setInt(13, md.getVisionDeCampo());
-                    ps.setInt(14, md.getControlDeBalon());
-                    ps.setNull(15, Types.INTEGER);
+                    ps.setNull(12, Types.INTEGER);
+                    ps.setNull(13,Types.INTEGER);
+                    ps.setInt(14, md.getVisionDeCampo());
+                    ps.setInt(15, md.getControlDeBalon());
                     ps.setNull(16, Types.INTEGER);
                     ps.setNull(17, Types.INTEGER);
                     ps.setNull(18, Types.INTEGER);
+                    ps.setNull(19, Types.INTEGER);
+
 
                 }else if (jd instanceof Defensor df) {
-                    ps.setNull(11, Types.INTEGER);
-                    ps.setNull(12,Types.INTEGER);
-                    ps.setNull(13, Types.INTEGER);
+                    ps.setNull(12, Types.INTEGER);
+                    ps.setNull(13,Types.INTEGER);
                     ps.setNull(14, Types.INTEGER);
-                    ps.setInt(15, df.getDefensa());
-                    ps.setInt(16, df.getMarcaje());
-                    ps.setNull(17, Types.INTEGER);
-                    ps.setNull(18, Types.INTEGER);;
+                    ps.setNull(15, Types.INTEGER);
+                    ps.setInt(16, df.getDefensa());
+                    ps.setInt(17, df.getMarcaje());
+                    ps.setNull(18, Types.INTEGER);
+                    ps.setNull(19, Types.INTEGER);;
 
                 }else if (jd instanceof Portero por) {
-                    ps.setNull(11, Types.INTEGER);
-                    ps.setNull(12,Types.INTEGER);
-                    ps.setNull(13, Types.INTEGER);
+                    ps.setNull(12, Types.INTEGER);
+                    ps.setNull(13,Types.INTEGER);
                     ps.setNull(14, Types.INTEGER);
                     ps.setNull(15, Types.INTEGER);
                     ps.setNull(16, Types.INTEGER);
-                    ps.setInt(17, por.getReflejos());
-                    ps.setInt(18, por.getAtajada());
+                    ps.setNull(17, Types.INTEGER);
+                    ps.setInt(18, por.getReflejos());
+                    ps.setInt(19, por.getAtajada());
                 }
 
                 return  ps.executeUpdate() > 0 ;
@@ -108,8 +110,8 @@ public class JugadorDAO {
 
 
     public boolean actualizar(Jugador jd){
-        String sql = "UPDATE jugadores SET posicion = ? , nombre = ? , edad = ? , velocidad = ? , pase = ? , definicion = ? , resistencia = ?  , numero_camiseta = ? , capitan = ? , id_club = ?," 
-        + "posicionamiento = ?, potencia_tiro = ? ,  vision_de_campo = ? , control_balon = ? , defensa = ? , marcaje = ?, reflejos = ? , atajada = ?" + "WHERE id_jugador = ? ";
+        String sql = "UPDATE jugadores SET posicion = ? , nombre = ? , edad = ? , velocidad = ? , pase = ? , definicion = ? , resistencia = ?  , numero_camiseta = ? , capitan = ? , id_club = ?, estado = ? ," 
+        + "posicionamiento = ?, potencia_tiro = ? ,  vision_de_campo = ? , control_balon = ? , defensa = ? , marcaje = ?, reflejos = ? , atajada = ? " + "WHERE id_jugador = ? ";
 
         try (Connection conn = ConexionDB.getConexion();
              PreparedStatement ps = conn.prepareStatement(sql)){
@@ -124,51 +126,53 @@ public class JugadorDAO {
                 ps.setInt(8, jd.getNumeroCamiseta());
                 ps.setString(9, jd.isCapitan() ? "S" : "N");
                 ps.setInt(10, jd.getClub());
+                ps.setString(11, jd.getEstado());
 
 
                 if (jd instanceof Delantero del) {
-                    ps.setInt(11, del.getPosicionamiento());
-                    ps.setInt(12, del.getPotenciaDeTiro());
-                    ps.setNull(13, Types.INTEGER);
+                    ps.setInt(12, del.getPosicionamiento());
+                    ps.setInt(13, del.getPotenciaDeTiro());
                     ps.setNull(14, Types.INTEGER);
                     ps.setNull(15, Types.INTEGER);
                     ps.setNull(16, Types.INTEGER);
                     ps.setNull(17, Types.INTEGER);
                     ps.setNull(18, Types.INTEGER);
+                    ps.setNull(19, Types.INTEGER);
                 
                 }else if (jd instanceof Mediocampo md) {
-                    ps.setNull(11, Types.INTEGER);
-                    ps.setNull(12,Types.INTEGER);
-                    ps.setInt(13, md.getVisionDeCampo());
-                    ps.setInt(14, md.getControlDeBalon());
-                    ps.setNull(15, Types.INTEGER);
+                    ps.setNull(12, Types.INTEGER);
+                    ps.setNull(13,Types.INTEGER);
+                    ps.setInt(14, md.getVisionDeCampo());
+                    ps.setInt(15, md.getControlDeBalon());
                     ps.setNull(16, Types.INTEGER);
                     ps.setNull(17, Types.INTEGER);
                     ps.setNull(18, Types.INTEGER);
+                    ps.setNull(19, Types.INTEGER);
+
 
                 }else if (jd instanceof Defensor df) {
-                    ps.setNull(11, Types.INTEGER);
-                    ps.setNull(12,Types.INTEGER);
-                    ps.setNull(13, Types.INTEGER);
+                    ps.setNull(12, Types.INTEGER);
+                    ps.setNull(13,Types.INTEGER);
                     ps.setNull(14, Types.INTEGER);
-                    ps.setInt(15, df.getDefensa());
-                    ps.setInt(16, df.getMarcaje());
-                    ps.setNull(17, Types.INTEGER);
-                    ps.setNull(18, Types.INTEGER);;
+                    ps.setNull(15, Types.INTEGER);
+                    ps.setInt(16, df.getDefensa());
+                    ps.setInt(17, df.getMarcaje());
+                    ps.setNull(18, Types.INTEGER);
+                    ps.setNull(19, Types.INTEGER);;
 
                 }else if (jd instanceof Portero por) {
-                    ps.setNull(11, Types.INTEGER);
-                    ps.setNull(12,Types.INTEGER);
-                    ps.setNull(13, Types.INTEGER);
+                    ps.setNull(12, Types.INTEGER);
+                    ps.setNull(13,Types.INTEGER);
                     ps.setNull(14, Types.INTEGER);
                     ps.setNull(15, Types.INTEGER);
                     ps.setNull(16, Types.INTEGER);
-                    ps.setInt(17, por.getReflejos());
-                    ps.setInt(18, por.getAtajada());
+                    ps.setNull(17, Types.INTEGER);
+                    ps.setInt(18, por.getReflejos());
+                    ps.setInt(19, por.getAtajada());
                 }
      
                 
-                ps.setInt(19, jd.getId());
+                ps.setInt(20, jd.getId());
 
                 
                 return  ps.executeUpdate() > 0 ;
@@ -190,7 +194,7 @@ public class JugadorDAO {
                 return  ps.executeUpdate() > 0 ;
             
         } catch (SQLException e) {
-            System.out.println("Error al intentar eliminar el Jugador :      " + e.getMessage());
+            System.out.println("Error al intentar eliminar el Jugador :   " + e.getMessage());
             return  false;
         }
     }
@@ -241,30 +245,31 @@ public class JugadorDAO {
         int numero_camiseta = rs.getInt("numero_camiseta");
         boolean es_capitan = "S".equalsIgnoreCase(rs.getString("capitan"));
         int id_club = rs.getInt("id_club");
+        String estado = rs.getString("estado");
 
         if ("DELANTERO".equalsIgnoreCase(pocision)) {
             int posicionamiento = rs.getInt("posicionamiento");
             int potencia_tiro = rs.getInt("potencia_tiro");
             
-            return  new Delantero(id, nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, posicionamiento, potencia_tiro);
+            return  new Delantero(id, nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, estado, posicionamiento, potencia_tiro);
 
         }else if ("MEDIOCAMPO".equalsIgnoreCase(pocision)) {
             int vision_de_campo = rs.getInt("vision_de_campo");
             int control_balon = rs.getInt("control_balon");
 
-            return new Mediocampo(id, nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, vision_de_campo, control_balon);
+            return new Mediocampo(id, nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, estado, vision_de_campo, control_balon);
 
         }else if ("DEFENSOR".equalsIgnoreCase(pocision)) {
             int defensa = rs.getInt("defensa");
             int marcaje = rs.getInt("marcaje");
 
-            return new Defensor(id, nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, defensa, marcaje);
+            return new Defensor(id, nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, estado, defensa, marcaje);
 
         }else if ("PORTERO".equalsIgnoreCase(pocision)) {
             int reflejos = rs.getInt("reflejos");
             int atajada = rs.getInt("atajada");
 
-            return new Portero(id, nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, reflejos, atajada); 
+            return new Portero(id, nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, es_capitan, id_club, estado, reflejos, atajada);
         }
 
         return  null ;

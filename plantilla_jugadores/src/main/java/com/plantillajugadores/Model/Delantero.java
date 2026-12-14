@@ -5,15 +5,15 @@ public class Delantero  extends  Jugador{
     private  int potenciaDeTiro;
 
     // Contructor Con Id
-    public Delantero(int id_jugador , String nombre, int edad, int velocidad, int pase, int definicion, int resistencia, int numero_camiseta, boolean capitan ,  int id_club , int posicionamiento, int potenciaDeTiro){
-        super(id_jugador , nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, capitan, id_club);
+    public Delantero(int id_jugador , String nombre, int edad, int velocidad, int pase, int definicion, int resistencia, int numero_camiseta, boolean capitan ,  int id_club ,String estado ,int posicionamiento, int potenciaDeTiro){
+        super(id_jugador, nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, capitan, id_club, estado);
         this.posicionamiento = posicionamiento ;
         this.potenciaDeTiro = potenciaDeTiro;
     }
  
     // Contructor Sin Id 
-    public Delantero( String nombre, int edad, int velocidad, int pase, int definicion, int resistencia, int numero_camiseta, boolean capitan ,  int  id_club, int posicionamiento , int potenciaDeTiro) {
-        super( nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, capitan, id_club);
+    public Delantero( String nombre, int edad, int velocidad, int pase, int definicion, int resistencia, int numero_camiseta, boolean capitan ,  int  id_club,String estado ,int posicionamiento , int potenciaDeTiro) {
+        super(nombre, edad, velocidad, pase, definicion, resistencia, numero_camiseta, capitan, id_club, estado);
         this.posicionamiento = posicionamiento ;
         this.potenciaDeTiro = potenciaDeTiro;
     }

@@ -12,10 +12,12 @@ public abstract class Jugador {
     private int numero_camiseta;
     private boolean es_capitan;
     private int id_club;
+    private String estado;
+
  
 
     // Constructor con Id
-    public Jugador(int id_jugador, String nombre, int edad, int velocidad, int pase, int definicion,int resistencia , int numero_camiseta, boolean es_capitan, int id_club){
+    public Jugador(int id_jugador, String nombre, int edad, int velocidad, int pase, int definicion,int resistencia , int numero_camiseta, boolean es_capitan, int id_club , String estado){
         this.id_jugador = id_jugador;
         this.nombre = nombre;
         this.edad = edad;
@@ -26,10 +28,11 @@ public abstract class Jugador {
         this.numero_camiseta = numero_camiseta;
         this.es_capitan = es_capitan;
         this.id_club = id_club;
+        this.estado = estado;
     }
 
     // Constructor Sin Id
-    public Jugador(String nombre, int edad, int velocidad, int pase, int definicion, int resistencia, int numero_camiseta, boolean es_capitan, int id_club){
+    public Jugador(String nombre, int edad, int velocidad, int pase, int definicion, int resistencia, int numero_camiseta, boolean es_capitan, int id_club , String estado){
         this.nombre = nombre;
         this.edad = edad;
         this.velocidad = velocidad;
@@ -39,6 +42,7 @@ public abstract class Jugador {
         this.numero_camiseta = numero_camiseta;
         this.es_capitan = es_capitan;
         this.id_club = id_club;
+        this.estado = estado;
     }
 
 
@@ -81,6 +85,10 @@ public abstract class Jugador {
 
     public int getClub() {
         return id_club;
+    }
+
+    public String getEstado(){
+        return  estado;
     }
     
 
@@ -125,6 +133,10 @@ public abstract class Jugador {
 
     public void  setClub(int id_club){
         this.id_club = id_club;
+    }
+
+    public void setEstado(String estado){
+        this.estado = estado;
     }
 
     

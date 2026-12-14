@@ -5,16 +5,16 @@ public class Portero extends Jugador {
     private  int atajada;
 
     // Constructor Con Id
-    public Portero(int id_jugador, String nombre, int edad, int velocidad, int pase, int definicion, int resistencia,int camiseta, boolean es_capitan ,int id_club, int reflejos , int atajada) {
-        super(id_jugador, nombre, edad, velocidad, pase, definicion, resistencia, camiseta, es_capitan, id_club);
+    public Portero(int id_jugador, String nombre, int edad, int velocidad, int pase, int definicion, int resistencia,int camiseta, boolean es_capitan ,int id_club,String estado, int reflejos , int atajada) {
+        super(id_jugador, nombre, edad, velocidad, pase, definicion, resistencia, camiseta, es_capitan, id_club, estado);
         this.reflejos = reflejos;
         this.atajada = atajada;
     }
  
 
     // Constructor Sin Id
-    public Portero(String nombre, int edad, int velocidad, int pase, int definicion, int resistencia,int camiseta, boolean es_capitan ,int id_club, int reflejos , int atajada) {
-        super(nombre, edad, velocidad, pase, definicion, resistencia, camiseta, es_capitan, id_club);
+    public Portero(String nombre, int edad, int velocidad, int pase, int definicion, int resistencia,int camiseta, boolean es_capitan ,int id_club,String estado, int reflejos , int atajada) {
+        super(nombre, edad, velocidad, pase, definicion, resistencia, camiseta, es_capitan, id_club, estado);
         this.reflejos = reflejos;
         this.atajada = atajada;
     }

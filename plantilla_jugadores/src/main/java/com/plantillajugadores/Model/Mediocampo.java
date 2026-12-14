@@ -6,15 +6,15 @@ public class Mediocampo extends  Jugador{
 
     
     // Constructor Con Id
-    public Mediocampo(int id_jugador , String nombre, int edad, int velocidad, int pase, int definicion, int resistencia, int camiseta, boolean es_capitan , int id_club, int vision_de_campo, int controlDeBalon) {
-        super(id_jugador, nombre, edad, velocidad, pase, definicion, resistencia, camiseta, es_capitan, id_club);
+    public Mediocampo(int id_jugador , String nombre, int edad, int velocidad, int pase, int definicion, int resistencia, int camiseta, boolean es_capitan , int id_club,String estado ,int vision_de_campo, int controlDeBalon) {
+        super(id_jugador, nombre, edad, velocidad, pase, definicion, resistencia, camiseta, es_capitan, id_club, estado);
         this.vision_de_campo = vision_de_campo;
         this.controlDeBalon = controlDeBalon;
     }
  
     // Constructor Sin Id
-    public Mediocampo(String nombre, int edad, int velocidad, int pase, int definicion, int resistencia,int camiseta, boolean es_capitan , int id_club, int vision_de_campo, int controlDeBalon ) {
-        super(nombre, edad, velocidad, pase, definicion, resistencia, camiseta, es_capitan, id_club);
+    public Mediocampo(String nombre, int edad, int velocidad, int pase, int definicion, int resistencia,int camiseta, boolean es_capitan , int id_club,String estado ,int vision_de_campo, int controlDeBalon ) {
+        super(nombre, edad, velocidad, pase, definicion, resistencia, camiseta, es_capitan, id_club, estado);
         this.vision_de_campo = vision_de_campo;
         this.controlDeBalon = controlDeBalon;
     }

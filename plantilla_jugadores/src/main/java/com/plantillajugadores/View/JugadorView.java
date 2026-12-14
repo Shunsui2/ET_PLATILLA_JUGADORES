@@ -57,6 +57,7 @@ public class JugadorView {
     private TextField txtNumeroCamiseta;
     private CheckBox chkEsCapitan ; 
     private TextField txtClub;
+    private ComboBox<String> cmdEstado;
 
     private TextField txtPosicionamiento ;
     private TextField txtPotenciaDeTiro;
@@ -121,6 +122,12 @@ public class JugadorView {
         txtNumeroCamiseta = new TextField();
         chkEsCapitan = new CheckBox("Su Jugador es Capitan ? ");
         txtClub = new TextField();
+
+        cmdEstado = new ComboBox<>();
+        cmdEstado.getItems().addAll("DISPONIBLE" , "OCUPADO" , "AGENTE LIBRE");
+        cmdEstado.setValue("DISPONIBLE");
+        cmdEstado.setMaxWidth(Double.MAX_VALUE);
+        
         
         // CAMPO DELANTERO
         txtPosicionamiento = new TextField();
@@ -173,7 +180,7 @@ public class JugadorView {
                                 new Label("Definicion Del Jugador") , txtDefinicion ,
                                 new Label("Resistencia Del Jugador") , txtResistencia , 
                                 new Label("Numero de la Camiseta Del Jugador") , txtNumeroCamiseta,
-                                new Label("Club del Jugador") , txtClub,
+                                new Label("Club del Jugador") , txtClub, new Label("Estado del Jugador ") ,cmdEstado ,
                                 chkEsCapitan ,campoDelantero , campoMedioCampo , campoDefensor , campoPortero,
                                 filaBotones , lblEstado);
 
@@ -243,10 +250,14 @@ public class JugadorView {
         colPrecio.setPrefWidth(60);
 
         TableColumn<Jugador , String> colDetalle = new TableColumn<>("DETALLES");
-        colDetalle.setCellValueFactory(new PropertyValueFactory<>("detallejugador"));
-        colDetalle.setPrefWidth(60);
+        colDetalle.setCellValueFactory(new PropertyValueFactory<>("DetalleJugador"));
+        colDetalle.setPrefWidth(270);
 
-        tabla_jugadores.getColumns().addAll(colId , colPosicion, colNombre , colEdad , colVelocidad , colPase , colDefinicion , colResistencia , colNumeroCamiseta , colEsCapitan , colClub, colPrecio , colDetalle);
+        TableColumn<Jugador , String> colEstado = new TableColumn<>("Estado");
+        colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
+        colEstado.setPrefWidth(70);
+
+        tabla_jugadores.getColumns().addAll(colId , colPosicion, colNombre , colEdad , colVelocidad , colPase , colDefinicion , colResistencia , colNumeroCamiseta , colEsCapitan , colClub, colPrecio , colDetalle , colEstado);
 
         filtrarPorPosicon = new ComboBox<>();
 
@@ -265,6 +276,7 @@ public class JugadorView {
                 idSeleccionado = seleccionado.getId();
                 cmdPosicion.setValue(seleccionado.getPosicion());
                 actualizarVisibilidadPosicion();
+                cmdEstado.setValue(seleccionado.getEstado());
 
                 txtNombre.setText(seleccionado.getNombre());
                 txtEdad.setText(String.valueOf(seleccionado.getEdad()));
@@ -340,10 +352,12 @@ public class JugadorView {
 
 
     private void accionCrear(){
-        try{
+
+        try {
             boolean creado = controller.validarAgregarJugador(txtNombre.getText(),cmdPosicion.getValue(),Integer.parseInt(txtEdad.getText()),
-                Integer.parseInt(txtVelocidad.getText()), Integer.parseInt(txtPase.getText()),Integer.parseInt(txtDefinicion.getText()),Integer.parseInt(txtResistencia.getText()),Integer.parseInt(txtNumeroCamiseta.getText()), chkEsCapitan.isSelected(),
-                Integer.parseInt(txtClub.getText()) ,obtenerValor(txtPosicionamiento),obtenerValor(txtPotenciaDeTiro), obtenerValor(txtVisionDeCampo), obtenerValor(txtControlDeBalon),obtenerValor(txtDefensa),obtenerValor(txtMarcaje) , obtenerValor(txtReflejos), obtenerValor(txtAtajadas));
+            Integer.parseInt(txtVelocidad.getText()), Integer.parseInt(txtPase.getText()),Integer.parseInt(txtDefinicion.getText()),Integer.parseInt(txtResistencia.getText()),Integer.parseInt(txtNumeroCamiseta.getText()), chkEsCapitan.isSelected(),
+            Integer.parseInt(txtClub.getText()) , cmdEstado.getValue() , obtenerValor(txtPosicionamiento),obtenerValor(txtPotenciaDeTiro), obtenerValor(txtVisionDeCampo), obtenerValor(txtControlDeBalon),obtenerValor(txtDefensa),obtenerValor(txtMarcaje) , obtenerValor(txtReflejos), obtenerValor(txtAtajadas));
+
 
             if (creado) {
                 cargarDatosEnTabla();
@@ -355,27 +369,34 @@ public class JugadorView {
             
         } catch (NumberFormatException e) {
             lblEstado.setText("Complete correctamente los campos numéricos");
+
         }
     } 
 
 
     private void accionActualizar(){
-        if (idSeleccionado == -1) {
+
+        try {
+            if (idSeleccionado == -1) {
             lblEstado.setText("Seleccione Primero un jugador en la Tabla");
             return ;
+            }
+        
+            boolean actualizado = controller.validarActualizar(idSeleccionado , txtNombre.getText(),cmdPosicion.getValue(),Integer.parseInt(txtEdad.getText()),
+                Integer.parseInt(txtVelocidad.getText()), Integer.parseInt(txtPase.getText()),Integer.parseInt(txtDefinicion.getText()),Integer.parseInt(txtResistencia.getText()),Integer.parseInt(txtNumeroCamiseta.getText()), chkEsCapitan.isSelected(),
+                Integer.parseInt(txtClub.getText()) , cmdEstado.getValue() ,obtenerValor(txtPosicionamiento),obtenerValor(txtPotenciaDeTiro), obtenerValor(txtVisionDeCampo), obtenerValor(txtControlDeBalon),obtenerValor(txtDefensa),obtenerValor(txtMarcaje) , obtenerValor(txtReflejos), obtenerValor(txtAtajadas));
+        
+            if (actualizado) {
+                cargarDatosEnTabla();
+                limpiarFormularioEstadistico();
+                lblEstado.setText("Jugador Actualizado Con Exito");
+            }else {
+                lblEstado.setText("Error al Intentar Actualizar El jugador");
+            }
+        } catch (Exception e) {
+            lblEstado.setText("Error al Actualizar el Jugador");
         }
-
-        boolean actualizado = controller.validarActualizar(idSeleccionado , txtNombre.getText(),cmdPosicion.getValue(),Integer.parseInt(txtEdad.getText()),
-            Integer.parseInt(txtVelocidad.getText()), Integer.parseInt(txtPase.getText()),Integer.parseInt(txtDefinicion.getText()),Integer.parseInt(txtResistencia.getText()),Integer.parseInt(txtNumeroCamiseta.getText()), chkEsCapitan.isSelected(),
-            Integer.parseInt(txtClub.getText()) ,obtenerValor(txtPosicionamiento),obtenerValor(txtPotenciaDeTiro), obtenerValor(txtVisionDeCampo), obtenerValor(txtControlDeBalon),obtenerValor(txtDefensa),obtenerValor(txtMarcaje) , obtenerValor(txtReflejos), obtenerValor(txtAtajadas));
-
-        if (actualizado) {
-            cargarDatosEnTabla();
-            limpiarFormularioEstadistico();
-            lblEstado.setText("Jugador Actualizado Con Exito");
-        }else {
-            lblEstado.setText("Error al Intentar Actualizar El jugador");
-        }
+        
     }
 
 
@@ -439,6 +460,7 @@ public class JugadorView {
         txtNumeroCamiseta.clear();
         chkEsCapitan.setSelected(false);
         txtClub.clear();
+        cmdEstado.setValue("DISPONIBLE");
         txtPosicionamiento.clear();
         txtPotenciaDeTiro.clear();
         txtVisionDeCampo.clear();
