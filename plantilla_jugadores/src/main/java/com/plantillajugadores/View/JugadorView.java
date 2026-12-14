@@ -340,16 +340,21 @@ public class JugadorView {
 
 
     private void accionCrear(){
-        boolean creado = controller.validarAgregarJugador(txtNombre.getText(),cmdPosicion.getValue(),Integer.parseInt(txtEdad.getText()),
-            Integer.parseInt(txtVelocidad.getText()), Integer.parseInt(txtPase.getText()),Integer.parseInt(txtDefinicion.getText()),Integer.parseInt(txtResistencia.getText()),Integer.parseInt(txtNumeroCamiseta.getText()), chkEsCapitan.isSelected(),
-            Integer.parseInt(txtClub.getText()) ,obtenerValor(txtPosicionamiento),obtenerValor(txtPotenciaDeTiro), obtenerValor(txtVisionDeCampo), obtenerValor(txtControlDeBalon),obtenerValor(txtDefensa),obtenerValor(txtMarcaje) , obtenerValor(txtReflejos), obtenerValor(txtAtajadas));
+        try{
+            boolean creado = controller.validarAgregarJugador(txtNombre.getText(),cmdPosicion.getValue(),Integer.parseInt(txtEdad.getText()),
+                Integer.parseInt(txtVelocidad.getText()), Integer.parseInt(txtPase.getText()),Integer.parseInt(txtDefinicion.getText()),Integer.parseInt(txtResistencia.getText()),Integer.parseInt(txtNumeroCamiseta.getText()), chkEsCapitan.isSelected(),
+                Integer.parseInt(txtClub.getText()) ,obtenerValor(txtPosicionamiento),obtenerValor(txtPotenciaDeTiro), obtenerValor(txtVisionDeCampo), obtenerValor(txtControlDeBalon),obtenerValor(txtDefensa),obtenerValor(txtMarcaje) , obtenerValor(txtReflejos), obtenerValor(txtAtajadas));
 
-        if (creado) {
-            cargarDatosEnTabla();
-            limpiarFormularioEstadistico();
-            lblEstado.setText("Jugador Creado Con Exito");
-        }else {
-            lblEstado.setText("Error al Intentar Crear El jugador");
+            if (creado) {
+                cargarDatosEnTabla();
+                limpiarFormularioEstadistico();
+                lblEstado.setText("Jugador Creado Con Exito");
+            }else {
+                lblEstado.setText("Error al Intentar Crear El jugador");
+            }
+            
+        } catch (NumberFormatException e) {
+            lblEstado.setText("Complete correctamente los campos numéricos");
         }
     } 
 
